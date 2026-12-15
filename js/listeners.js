@@ -236,15 +236,18 @@ if (target.classList.contains('delete-btn')) {
                 modal.title.textContent = `修改${isPartner ? (settings.partnerName || '对方'): '我'}的昵称`;
                 modal.input.value = isPartner ? settings.partnerName: settings.myName;
                 modal.save.disabled = !modal.input.value.trim();
-                modal.save.onclick = () => {
+                modal.save.onclick = async () => {
                     const newName = modal.input.value.trim();
-                    if (newName) {
-                        isPartner ? settings.partnerName = newName: settings.myName = newName;
-                        throttledSaveData();
+                    if (!newName) return;
+                    modal.save.disabled = true;
+                    try {
+                        if (isPartner) await window.MilkChats.renameCurrentRole(newName);
+                        else { settings.myName = newName; throttledSaveData(); }
                         updateUI();
                         showNotification('昵称已更新', 'success');
-                    }
-                    hideModal(modal.modal);
+                        hideModal(modal.modal);
+                    } catch (e) { showNotification(e.message || '昵称修改失败', 'error'); }
+                    finally { modal.save.disabled = false; }
                 };
             };
 

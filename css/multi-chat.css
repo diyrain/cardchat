@@ -48,3 +48,9 @@ html.milk-skip-opening #welcome-animation{display:none!important;}
 
 /* Single chats have no group-member management entry, including desktop flex layout. */
 #group-chat-btn[hidden]{display:none!important;}
+
+/* Directory-level actions are siblings of the switch button, not nested buttons. */
+.milk-directory-row{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+.milk-directory-row .milk-chat-row{flex:1;min-width:0;width:auto;margin:0;}
+.milk-role-delete{flex:none;display:grid;place-items:center;width:34px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--text-secondary);cursor:pointer;font:inherit;}
+.milk-role-delete:hover,.milk-role-delete:focus-visible{background:var(--message-received-bg);color:#c75c5c;}
