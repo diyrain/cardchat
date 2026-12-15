@@ -1,0 +1,29 @@
+#data-modal .milk-data-panel {display:grid;gap:10px;min-width:0;color:var(--text-primary);font-family:var(--font-family);font-size:13px;line-height:1.55}
+#data-modal .milk-data-panel .milk-data-card {min-width:0;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:16px;padding:14px;overflow-wrap:anywhere}
+#data-modal .milk-data-panel h2 {font-size:15px;margin:0 0 8px;font-weight:650;color:var(--text-primary)}
+#data-modal .milk-data-panel label {display:block;margin:7px 0;color:var(--text-primary);font-size:13px}
+#data-modal .milk-data-panel input:not([type=checkbox]):not([type=radio]):not([type=file]) {display:block;width:100%;padding:9px 10px;border:1px solid var(--border-color);border-radius:8px;background:var(--primary-bg);color:var(--text-primary);font:inherit;box-sizing:border-box}
+#data-modal .milk-data-panel input[type=checkbox],#data-modal .milk-data-panel input[type=radio]{accent-color:var(--accent-color)}
+#data-modal .milk-data-panel button {border:1px solid var(--border-color);background:var(--primary-bg);color:var(--text-primary);border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}
+#data-modal .milk-data-panel button.primary {background:var(--accent-color);border-color:var(--accent-color);color:#fff}
+#data-modal .milk-data-panel button:disabled {opacity:.5;cursor:wait}
+#data-modal .milk-data-panel .actions {display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#data-modal .milk-data-panel .muted {font-size:12px;color:var(--text-secondary);margin:6px 0}
+#data-modal .milk-data-panel #status {background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-secondary)}
+#data-modal .milk-data-panel .version {border-top:1px solid var(--border-color);padding:10px 0}
+#data-modal .milk-data-panel .version p {margin:0}
+#data-modal .milk-data-panel summary {cursor:pointer;font-weight:600}
+#data-modal .milk-data-panel fieldset {min-width:0;border-color:var(--border-color)!important}
+#data-modal .milk-data-panel hr {border-color:var(--border-color)!important}
+
+/* The merged panel is taller than the viewport. Scroll its natural-height
+   contents instead of letting flexbox compress and clip the storage card. */
+#data-modal .dm-body > * {flex:0 0 auto;min-width:0}
+#data-modal .dm-storage-header {gap:8px 12px;flex-wrap:wrap;align-items:center;line-height:1.5}
+#data-modal .dm-storage-title {line-height:1.5}
+#data-modal .dm-storage-label {margin-left:auto;text-align:right;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+#data-modal .dm-stats-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+#data-modal .dm-stat-block {min-width:0;overflow-wrap:anywhere}
+#data-modal .dm-stat-pill-val {line-height:1.4}
+#data-modal .dm-stat-pill-key {line-height:1.4}
+#data-modal .dm-section-label {line-height:1.5;padding:4px 2px 2px}
