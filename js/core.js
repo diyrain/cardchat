@@ -1414,7 +1414,7 @@ if (!isBatchMode && type === 'normal') {
             });
             const delayRange = settings.replyDelayMax - settings.replyDelayMin;
             const randomDelay = settings.replyDelayMin + Math.random() * delayRange;
-            setTimeout(simulateReply, batchMessages.length * 300 + randomDelay);
+            scheduleMilkReply(batchMessages.length * 300 + randomDelay);
             isBatchMode = false; batchMessages = [];
             DOMElements.batchBtn.classList.remove('active'); DOMElements.batchPreview.style.display = 'none';
             const placeholder = "";
@@ -1438,6 +1438,10 @@ if (!isBatchMode && type === 'normal') {
             ro.observe(inputArea);
         })();
 
+        function scheduleMilkReply(delay) {
+            window._milkReplyUntil = Math.max(window._milkReplyUntil || 0, Date.now() + delay + 2000);
+            return setTimeout(simulateReply, delay);
+        }
         function simulateReply() {
             function showTypingIndicator() {
                 if (!settings.typingIndicatorEnabled) return;
@@ -1539,6 +1543,7 @@ if (partnerPersonas && partnerPersonas.length > 0 && Math.random() < 0.3) {
             for (let i = 0; i < replyCount; i++) {
                 const delayRange = settings.replyDelayMax - settings.replyDelayMin;
                 delay += settings.replyDelayMin + Math.random() * delayRange;
+                window._milkReplyUntil = Math.max(window._milkReplyUntil || 0, Date.now() + delay + 2000);
                 setTimeout(() => {
                     try {
                     const replyPool = replyPoolOnce;

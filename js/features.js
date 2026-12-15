@@ -520,7 +520,7 @@ function showPokeTab() {
             document.getElementById('user-sticker-picker').classList.remove('active');
             const delayRange = settings.replyDelayMax - settings.replyDelayMin;
             const randomDelay = settings.replyDelayMin + Math.random() * delayRange;
-            setTimeout(simulateReply, randomDelay);
+            scheduleMilkReply(randomDelay);
         };
         area.appendChild(btn);
     });
@@ -765,7 +765,7 @@ function showPokeTab() {
                             updateReplyPreview();
                             const delayRange = settings.replyDelayMax - settings.replyDelayMin;
                             const randomDelay = settings.replyDelayMin + Math.random() * delayRange;
-                            setTimeout(simulateReply, randomDelay);
+                            scheduleMilkReply(randomDelay);
 
 
                             closeModal();

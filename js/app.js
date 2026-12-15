@@ -36,6 +36,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         updateLoader('正在建立安全连接...', '10%');
+        // Check the cloud before any default role or live chat state is loaded.
+        document.body.inert = true;
+        let cloudReload = false;
+        try { cloudReload = await safeAwait(window.MilkCloud?.beforeStart()); } finally { document.body.inert = false; }
+        if (cloudReload) return;
         await safeAwait(initializeSession());
 
         updateLoader('正在读取记忆存档...', '40%');

@@ -1308,7 +1308,7 @@ function initComboMenu() {
                 playSound('send');
                 picker.classList.remove('active');
                 const delayRange = settings.replyDelayMax - settings.replyDelayMin;
-                setTimeout(simulateReply, settings.replyDelayMin + Math.random() * delayRange);
+                scheduleMilkReply(settings.replyDelayMin + Math.random() * delayRange);
             }, () => {
                 myStickerLibrary.splice(idx, 1);
                 localforage.setItem(getStorageKey('myStickerLibrary'), myStickerLibrary);
@@ -1340,7 +1340,7 @@ function initComboMenu() {
                 playSound('send');
                 picker.classList.remove('active');
                 const delayRange = settings.replyDelayMax - settings.replyDelayMin;
-                setTimeout(simulateReply, settings.replyDelayMin + Math.random() * delayRange);
+                scheduleMilkReply(settings.replyDelayMin + Math.random() * delayRange);
             });
             grid.appendChild(item);
         });
@@ -1394,7 +1394,7 @@ function initComboMenu() {
                 });
                 picker.classList.remove('active');
                 
-                setTimeout(simulateReply, 1500);
+                scheduleMilkReply(1500);
             };
             wrapper.appendChild(item);
         });

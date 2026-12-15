@@ -70,11 +70,13 @@
       }
       $('auto').checked=!!mc.meta().auto;
     }
+    $('sync-status').textContent=mc.getStatus();
     const c=mc.config();if(c){$('url').value=c.url;$('key').value=c.key;}else if(inline){$('login').closest('details').open=true;}
     $('auto').checked=!!mc.meta().auto;
     $('login').onsubmit=e=>{e.preventDefault();run(async()=>{mc.setConfig($('url').value,$('key').value);await mc.signIn($('email').value,$('password').value);$('password').value='';await refresh();msg('登录成功');});};
     $('logout').onclick=()=>run(async()=>{await mc.signOut();$('versions').replaceChildren();$('usage').textContent='尚未读取云端容量';msg('已退出云端账号');});
     $('refresh').onclick=()=>run(async()=>{await refresh();msg('云端列表已刷新');});
+    $('sync-now').onclick=()=>run(async()=>{msg(await mc.sync({manual:true}));if(!window._milkDataLeaving)await refresh();});
     $('backup').onclick=()=>run(async()=>{try{msg(await mc.backup());}catch(e){if(!e.message.includes('云端存在其他版本')||!confirm('当前设备不是最新云版本。是否将本地数据另存为一个新的云版本？原历史版本仍保留。'))throw e;msg(await mc.backup({allowBranch:true}));}await refresh();});
     $('export').onclick=()=>run(async()=>{if(inline){clearTimeout(saveTimeout);if(await saveData()!==true)throw Error('本地保存失败，未导出');}mc.exportFile(mc.requireSessions(await mc.capture()),`milk-local-${Date.now()}.json`);msg('已请求下载完整离线存档');});
     $('import').onclick=()=>$('import-file').click();
@@ -86,11 +88,12 @@
       if(!confirm(detail+'\n请关闭同一浏览器内其他传讯标签页。'+(info.legacy?'\n旧版备份可能缺少图片。':'')+'\n继续吗？'))return;
       if(inline){msg('正在准备导入…');await handoff({kind:'import',mode},raw);}else msg(await mc.importLocal(raw,{mode}));
     });};
-    $('auto').onchange=e=>{const enabled=e.target.checked;run(async()=>{await mc.setAuto(enabled);msg(enabled?'自动备份已启用':'自动备份已关闭');});};
+    $('auto').onchange=e=>{const enabled=e.target.checked;run(async()=>{await mc.setAuto(enabled);msg(enabled?'自动同步已启用':'自动同步已关闭');if(enabled){msg(await mc.sync({manual:true}));if(!window._milkDataLeaving)await refresh();}});};
     const open=()=>{
       if(locked)return;
       const result=inline?sessionStorage.getItem(RESULT):null;
       if(result){sessionStorage.removeItem(RESULT);msg(result);}
+      $('sync-status').textContent=mc.getStatus();
       if(!opened||result){opened=true;if(mc.config())run(async()=>{try{await refresh();if(!result)msg('已连接 Supabase 云存档');}catch(e){if(inline)$('login').closest('details').open=true;msg((result?result+'\n':'')+'云端列表未能读取：'+e.message);}});}
     };
     mounted.set(root,{open});
